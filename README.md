@@ -1,87 +1,247 @@
-<<<<<<< HEAD
-# Commiter
+<div align="center">
 
-Commit on any date you desire
+# 🧙 CommitSage
 
-![image](https://www.uplooder.net/img/image/34/ddb1817a64f74cef39f96bf46d1bfe1e/Commiter.png)
+### Craft your GitHub contribution graph with precision.
 
-[Generate a personal access token](https://github.com/settings/tokens?type=beta) on GitHub and copy it. (need public repo access.)
+**A tool by [Zaheer JK Labs](https://github.com/zaheerjklabs) · Built by [@mdzaheerjk](https://github.com/mdzaheerjk)**
 
-## Usage
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-To start the script clone the project 
+</div>
+
+---
+
+## What is CommitSage?
+
+CommitSage is a web-based tool that lets you paint any pattern onto your GitHub contribution graph. Select specific dates on the heatmap calendar, choose how many commits per day (1–9), hit **Generate & Push** — and it backdates real git commits into any existing repository on your account.
+
+It works because `git` stores commit timestamps as regular metadata. CommitSage sets `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` to whatever date you choose, so GitHub sees them as genuine historical commits.
+
+---
+
+## Features
+
+- **Visual heatmap calendar** — click or drag across dates to select them, just like GitHub's contribution graph
+- **Per-day commit count** — click a date repeatedly to set 1–9 commits; click once more to clear it
+- **Year selector** — go back to any year from 1999 to the present
+- **Live stats** — see total commits and active days before you push
+- **One-click push** — clones your repo, commits, pushes, and cleans up automatically
+- **Secure** — your access token is used only for the single request and never stored anywhere
+
+---
+
+## Prerequisites
+
+Make sure you have these installed:
+
+| Tool | Minimum version |
+|------|----------------|
+| [Node.js](https://nodejs.org) | 18+ |
+| [Git](https://git-scm.com) | any recent version |
+| npm / pnpm / yarn | any |
+
+---
+
+## Quick Start
+
+**1. Clone the repository**
+
 ```bash
-git clone git@github.com:mawsyh/commiter.git
+git clone https://github.com/zaheerjklabs/commitsage.git
+cd commitsage
 ```
 
-execute the following command in your terminal:
+**2. Install dependencies**
+
 ```bash
-node commiter.js
+npm install
+# or
+pnpm install
 ```
 
-You will be prompted to enter your GitHub credentials and desired date range:
-    GitHub username
-    GitHub access token
-    Repository name (make sure the repository already exists on your GitHub account)
-    Start date (in YYYY-MM-DD format)
-    End date (in YYYY-MM-DD format)
-
-
-Inspired by [antfu's 1990-script](https://github.com/antfu/1990-script)
-
-
-
-## Explanations
-
-This project works on the way `git` records commit. Whenever you commit something, `git` puts an `Unix Timestamp` on it to record when you committed it. An [`Unix Timestamp`](https://www.unixtimestamp.com/) is the way computers store the current time. An `Unix timestamp` is a `32-bit` number which stores the number of seconds that has passed from January 1st, 1970 at UTC, the `Unix Epoch`.
-
-
-
-## How to get access token
-
-Select the repository you want to commit on
-![image](https://www.uplooder.net/img/image/37/ce523aca47bb0dd1092f78cf94f51e5b/Screenshot-2024-01-04-121034.png)
-
-Only Contents access is needed here
-![image](https://www.uplooder.net/img/image/46/df5bb47d01f0cec3cd206ff2782d4cdc/Screenshot-2024-01-04-121116.png)
-
-Copy the created access token
-![image](https://www.uplooder.net/img/image/14/14771a720fbec81a7b4be8f5caca96b6/Screenshot-2024-01-04-121414.png)
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
+**3. Start the development server**
 
 ```bash
 npm run dev
 # or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**4. Open in your browser**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## How to Use
 
-To learn more about Next.js, take a look at the following resources:
+### Step 1 — Create a target repository on GitHub
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+CommitSage pushes commits into an **existing** repository on your account. Create a new empty repo on GitHub first (e.g. `my-activity`). It just needs to exist — it can be totally empty.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> **Tip:** Use a dedicated repo for this. Don't point it at a real project.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Step 2 — Generate a GitHub Personal Access Token
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> ui
+CommitSage needs a fine-grained token with **Contents: Read & Write** permission on the target repo.
+
+1. Go to **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens**
+2. Click **Generate new token**
+3. Set a name (e.g. `CommitSage`) and expiration
+4. Under **Repository access**, select **Only select repositories** → pick your target repo
+5. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**
+6. Click **Generate token** and copy it immediately — you won't see it again
+
+Direct link: [github.com/settings/tokens?type=beta](https://github.com/settings/tokens?type=beta)
+
+---
+
+### Step 3 — Paint your contribution calendar
+
+On the main page:
+
+- Use the **year selector** (top-right of the calendar) to pick the year you want to edit
+- **Click** any cell to add 1 commit to that date
+- **Click again** on the same cell to increase the count (up to 9)
+- **Click at 9** to clear the cell back to 0
+- **Click and drag** across multiple cells to paint them all at once
+- Future dates are dimmed and can't be selected
+- The header shows your **total commits** and **active days** in real time
+
+---
+
+### Step 4 — Fill in the configuration
+
+| Field | What to enter |
+|-------|--------------|
+| **GitHub Username** | Your GitHub username (e.g. `mdzaheerjk`) |
+| **Access Token** | The fine-grained token you just created |
+| **Repository Name** | Just the repo name, not the full URL (e.g. `my-activity`) |
+
+---
+
+### Step 5 — Generate & Push
+
+Click **Generate & Push Commits**. The tool will:
+
+1. Clone your repository into a temporary folder on the server
+2. Configure git with your username and email
+3. For each selected date, write the specified number of backdated commits
+4. Push everything to your repository's default branch
+5. Delete the temporary clone
+
+A success toast will appear with a link to your GitHub profile. The contribution graph may take a few minutes to update on GitHub.
+
+---
+
+## How It Works (Technical)
+
+```
+Browser  →  POST /api/commit  →  Server clones repo
+                                  ↓
+                             Sets GIT_AUTHOR_DATE
+                             Sets GIT_COMMITTER_DATE
+                                  ↓
+                             Commits README22.md with unique content
+                                  ↓
+                             git push origin HEAD
+                                  ↓
+                             Cleans up temp clone
+```
+
+Git stores timestamps as plain metadata on every commit object. By overriding `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` environment variables before running `git commit`, the commits appear to have been made on whatever date you chose. GitHub reads these timestamps when rendering the contribution graph.
+
+---
+
+## Running in Production
+
+Build for production:
+
+```bash
+npm run build
+npm run start
+```
+
+Or deploy to [Vercel](https://vercel.com) with one click — it works out of the box since this is a standard Next.js app.
+
+> **Note:** The server needs `git` installed in the deployment environment. Vercel's default Node.js runtime includes git. For other platforms, make sure git is available in `$PATH`.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `Authentication failed` | Your token may have expired or lacks Contents write permission |
+| `Repository not found` | Double-check the repo name — it must already exist on GitHub |
+| `Push rejected` | The repo may have branch protection rules. Use an unprotected repo |
+| Contribution graph didn't update | Wait 5–10 minutes; GitHub caches the graph. Also check the repo is set as public |
+| Server error on Windows | Make sure `git` is in your `PATH` environment variable |
+
+---
+
+## Project Structure
+
+```
+commitsage/
+├── app/
+│   ├── api/commit/route.ts     # Core API — clones, commits, pushes
+│   ├── commiter/
+│   │   ├── page.tsx            # Main UI — calendar + config form
+│   │   └── _sections/
+│   │       └── footer.tsx      # Footer with JK Labs branding
+│   ├── globals.css             # Brand tokens & base styles
+│   └── layout.tsx              # Fonts, metadata
+├── components/ui/              # shadcn/ui components
+├── hooks/use-toast.ts
+├── lib/utils.ts
+└── tailwind.config.ts
+```
+
+---
+
+## Tech Stack
+
+- **[Next.js 15](https://nextjs.org)** — App Router, API Routes
+- **[TypeScript](https://typescriptlang.org)** — end to end
+- **[Tailwind CSS](https://tailwindcss.com)** — utility-first styling
+- **[shadcn/ui](https://ui.shadcn.com)** — Radix UI component primitives
+- **[Lucide React](https://lucide.dev)** — icons
+- **Node.js `child_process`** — git operations on the server
+
+---
+
+## Contributing
+
+Pull requests are welcome. For major changes, open an issue first.
+
+```bash
+git clone https://github.com/zaheerjklabs/commitsage.git
+cd commitsage
+npm install
+npm run dev
+```
+
+---
+
+## License
+
+[MIT](LICENSE) — free to use, modify, and distribute.
+
+---
+
+<div align="center">
+
+**Built with ♥ by [Zaheer JK Labs](https://github.com/zaheerjklabs)**
+
+[@mdzaheerjk](https://github.com/mdzaheerjk) · [zaheerjklabs](https://github.com/zaheerjklabs)
+
+</div>
